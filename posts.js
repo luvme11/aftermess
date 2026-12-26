@@ -3,12 +3,18 @@
 var NAME={log:'LOG',asset:'ASSETS',trivia:'TRIVIA',qna:'Q&A'},posts=[],prof={};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function thumb(p,a){var i=body(p).querySelector('img');if(i)a.prepend(i);}
+function mine(){try{return !!localStorage.getItem('am-token');}catch(e){return false;}}
+function tagBox(p,c){var d=el('div',c);p.tags.forEach(function(t){var a=el('a','',t);a.href='#asset';d.appendChild(a);});return d;}
+function tools(p){var box=el('span','own'),e=el('button','','수정'),x=el('button','','삭제');e.type=x.type='button';
+e.onclick=function(){window.editPost(p.id);};x.onclick=function(ev){ev.stopPropagation();if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='정말 삭제';return;}
+x.disabled=true;window.deletePost(p.id).then(function(){location.hash=p.cat;}).catch(function(err){x.disabled=false;x.textContent=err.message;});};box.append(e,x);return box;}
 function body(p){var d=el('div','content');d.innerHTML=cleanHTML(p.html);return d;}
 var read=el('div');read.dataset.v='read';read.style.display='none';document.querySelector('main').appendChild(read);
 function route(){var h=location.hash.slice(1),p=posts.filter(function(x){return 'p-'+x.id===h;})[0];read.textContent='';
 if(h.indexOf('p-')!==0){read.style.display='none';return;}
 document.querySelectorAll('[data-v]').forEach(function(e){e.style.display=e===read?'':'none';});
-var a=el('article','post');if(p){a.append(el('small','',NAME[p.cat]+' · '+p.date),body(p));if(p.cat==='log'||p.cat==='asset')a.insertBefore(el('h2','',p.title),a.lastChild);}else a.append(el('h2','','글을 찾을 수 없어요'));read.appendChild(a);}
+var a=el('article','post');if(p){a.append(el('small','',NAME[p.cat]+' · '+p.date),body(p));if(p.cat==='log'||p.cat==='asset'){var h2=el('h2','',p.title);if(mine())h2.appendChild(tools(p));a.insertBefore(h2,a.lastChild);if(p.tags)a.insertBefore(tagBox(p,'peek-type'),a.lastChild);}}else a.append(el('h2','','글을 찾을 수 없어요'));read.appendChild(a);
+document.body.classList.add('cat-list');var cur=p?p.cat:'log';document.querySelectorAll('.side nav a').forEach(function(x){if(x.getAttribute('href')==='#'+cur)x.setAttribute('aria-current','page');});}
 function render(){
 var log=posts.filter(function(p){return p.cat==='log';});
 if(log.length){var ul=document.querySelector('[data-v="list"] .records'),box=document.querySelectorAll('[data-v="list"]')[1];
@@ -16,7 +22,7 @@ ul.textContent='';box.textContent='';document.querySelectorAll('[data-v="list"] 
 log.forEach(function(p){var li=el('li'),a=el('a');a.href='#p-'+p.id;a.append(el('time','',p.date),el('span','',p.title));li.appendChild(a);ul.appendChild(li);
 var c=el('article','card'),l=el('a'),d=el('div');l.href='#p-'+p.id;d.append(el('small','','LOG · '+p.date),el('h3','',p.title),el('p','',body(p).textContent.slice(0,120)));l.appendChild(d);thumb(p,l);c.appendChild(l);box.appendChild(c);});}
 var as=posts.filter(function(p){return p.cat==='asset';}),ab=document.querySelectorAll('[data-v="asset"]')[1];
-as.forEach(function(p){var c=el('article','card asset'),l=el('a'),d=el('div');l.href='#p-'+p.id;d.appendChild(el('h3','',p.title));l.appendChild(d);thumb(p,l);c.appendChild(l);ab.appendChild(c);});
+as.forEach(function(p){var c=el('article','card asset'),l=el('a'),d=el('div');l.href='#p-'+p.id;d.appendChild(el('h3','',p.title));l.appendChild(d);thumb(p,l);c.appendChild(l);if(p.tags)c.appendChild(tagBox(p,'card-tags'));ab.appendChild(c);});
 var total=0;['log','asset','trivia','qna'].forEach(function(k){var n=posts.filter(function(p){return p.cat===k;}).length;total+=n;
 document.querySelectorAll('.side nav a[href="#'+k+'"] .c_cnt').forEach(function(e){e.textContent='('+n+')';});});
 document.querySelectorAll('.side nav a[href="#list"] .c_cnt').forEach(function(e){e.textContent='('+total+')';});

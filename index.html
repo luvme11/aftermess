@@ -593,7 +593,10 @@ function open(body,btn){close();opener=btn;panel=document.createElement('aside')
 var bar=document.createElement('div'),x=document.createElement('button'),go=document.createElement('a');
 bar.className='peek-bar';x.type='button';x.textContent='»';x.setAttribute('aria-label','닫기');x.onclick=close;
 var id=body.querySelector('.feed-who a').hash.slice(3),mine=false;try{mine=!!localStorage.getItem('am-token');}catch(err){}
-go.href='#';go.textContent='글 수정';go.onclick=function(e){e.preventDefault();e.stopPropagation();close();window.editPost(id);};bar.appendChild(x);if(mine)bar.appendChild(go);
+go.href='#';go.textContent='글 수정';go.onclick=function(e){e.preventDefault();e.stopPropagation();close();window.editPost(id);};bar.appendChild(x);if(mine){var box=document.createElement('span'),del=document.createElement('button');box.style.cssText='display:flex;gap:14px;align-items:center';
+del.type='button';del.textContent='삭제';del.style.fontSize='13px';del.onclick=function(e){e.stopPropagation();if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='정말 삭제';return;}
+del.disabled=true;del.textContent='삭제 중…';window.deletePost(id).then(function(){close();}).catch(function(err){del.disabled=false;del.textContent=err.message;});};
+box.append(go,del);bar.appendChild(box);}
 var full=body.querySelector('.content').cloneNode(true);full.classList.remove('clip');
 panel.appendChild(bar);panel.appendChild(full);document.body.appendChild(panel);x.focus({preventScroll:true});}
 var ro=new ResizeObserver(function(list){list.forEach(function(en){var c=en.target.parentNode;if(!c||c.classList.contains('clip')||c.scrollHeight<=480)return;
