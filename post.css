@@ -51,3 +51,5 @@ dialog.ed [hidden]{display:none}
 .post>h2 .own button{border:0;padding:2px 4px;font-size:12px;font-weight:400;color:var(--dim);cursor:pointer}
 .post>h2 .own button:hover{color:var(--red)}
 body.cat-gallery main .card .card-tags a,.post .peek-type a{background:#eceef0;color:#333}
+.post>h2{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.post>h2 .own{margin-left:auto;flex:none}
