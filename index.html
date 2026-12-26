@@ -554,7 +554,7 @@ body.cat-list:not(#tt-body-index) .side>:not(h2):not(nav),body.cat-gallery:not(#
 </style>
 <script>
 /* 오른쪽 위 화살표: 누르면 카테고리 홈으로 */
-document.querySelector('.menu summary').addEventListener('click',function(e){e.preventDefault();location.hash='list';});
+document.querySelector('.menu summary').addEventListener('click',function(e){e.preventDefault();var h=location.hash.slice(1);location.hash=(!h||h==='home')?'list':'home';});
 </script>
 <script>
 /* 카테고리 페이지의 왼쪽 제목은 CATEGORY */
