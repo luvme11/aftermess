@@ -1,9 +1,9 @@
 /* 글쓰기 팝업 */
 (function(){
 var dlg=document.createElement('dialog');dlg.className='ed';dlg.setAttribute('aria-label','글쓰기');
-dlg.innerHTML="<div class=\"ed-head\"><b>글쓰기</b><button type=\"button\" id=\"close\" aria-label=\"닫기\">×</button></div>\n<label for=\"cat\">카테고리</label><select id=\"cat\"><option value=\"log\">LOG</option><option value=\"asset\">ASSET</option><option value=\"trivia\">TRIVIA</option><option value=\"qna\">Q&amp;A</option></select>\n<label for=\"title\">제목</label><input id=\"title\" maxlength=\"120\">\n<div class=\"tools\">\n<button type=\"button\" data-c=\"bold\"><b>B</b></button><button type=\"button\" data-c=\"italic\"><i>I</i></button><button type=\"button\" data-c=\"underline\"><u>U</u></button><button type=\"button\" data-c=\"strikeThrough\"><s>S</s></button>\n<button type=\"button\" data-b=\"h3\">소제목</button><button type=\"button\" data-b=\"blockquote\">인용</button><button type=\"button\" id=\"ex\">발췌</button><button type=\"button\" data-b=\"p\">본문</button><button type=\"button\" data-c=\"insertHorizontalRule\">구분선</button>\n</div>\n<div id=\"body\" class=\"content\" contenteditable=\"true\" aria-label=\"본문\"></div>\n<div class=\"act\"><button type=\"button\" id=\"save\">올리기</button><button type=\"button\" id=\"new\">새 글</button></div>\n<p id=\"msg\" role=\"status\"></p>\n<details><summary>올린 글 고치기 / 지우기</summary><div class=\"act\"><button type=\"button\" id=\"load\">목록 불러오기</button></div><ul id=\"list\"></ul></details>\n<details id=\"cfg\"><summary>GitHub 연결 (처음 한 번)</summary>\n<label for=\"owner\">GitHub 아이디</label><input id=\"owner\" autocomplete=\"off\">\n<label for=\"repo\">저장소 이름</label><input id=\"repo\" autocomplete=\"off\">\n<label for=\"token\">토큰 (이 브라우저에만 저장돼요. 남에게 보여주지 마세요)</label><input id=\"token\" type=\"password\" autocomplete=\"off\">\n<div class=\"act\"><button type=\"button\" id=\"forget\">토큰 지우기</button></div>\n</details>";
+dlg.innerHTML="<div class=\"ed-head\"><b>글쓰기</b><button type=\"button\" id=\"close\" aria-label=\"닫기\">×</button></div>\n<label for=\"cat\">카테고리</label><select id=\"cat\"><option value=\"log\">LOG</option><option value=\"asset\">ASSET</option><option value=\"trivia\">TRIVIA</option><option value=\"qna\">Q&amp;A</option></select>\n<label for=\"title\">제목</label><input id=\"title\" maxlength=\"120\">\n<div class=\"tools\">\n<button type=\"button\" data-c=\"bold\"><b>B</b></button><button type=\"button\" data-c=\"italic\"><i>I</i></button><button type=\"button\" data-c=\"underline\"><u>U</u></button><button type=\"button\" data-c=\"strikeThrough\"><s>S</s></button>\n<button type=\"button\" data-b=\"h3\">소제목</button><button type=\"button\" data-b=\"blockquote\">인용</button><button type=\"button\" id=\"ex\">발췌</button><button type=\"button\" data-b=\"p\">본문</button><button type=\"button\" data-c=\"insertHorizontalRule\">구분선</button>\n</div>\n<div id=\"body\" class=\"content\" contenteditable=\"true\" aria-label=\"본문\"></div>\n<div class=\"act\"><button type=\"button\" id=\"save\">올리기</button><button type=\"button\" id=\"new\">새 글</button></div>\n<p id=\"msg\" role=\"status\"></p>\n<details><summary>올린 글 고치기 / 지우기</summary><div class=\"act\"><button type=\"button\" id=\"load\">목록 불러오기</button></div><ul id=\"list\"></ul></details>\n<details id=\"cfg\"><summary>GitHub 연결 (입력하면 이 브라우저에 바로 저장)</summary>\n<label for=\"owner\">GitHub 아이디</label><input id=\"owner\" autocomplete=\"off\">\n<label for=\"repo\">저장소 이름</label><input id=\"repo\" autocomplete=\"off\">\n<label for=\"token\">토큰 (이 브라우저에만 저장돼요. 남에게 보여주지 마세요)</label><input id=\"token\" type=\"password\" autocomplete=\"off\">\n<div class=\"act\"><button type=\"button\" id=\"forget\">토큰 지우기</button></div>\n</details>";
 document.body.appendChild(dlg);
-var $=function(i){return dlg.querySelector('#'+i);},editing=null,busy=false;
+var $=function(i){return document.querySelector('dialog.ed #'+i);},editing=null,busy=false;
 function get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
 function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function say(t){$('msg').textContent=t;}
@@ -12,7 +12,7 @@ $('owner').value=get('am-owner')||(host?host[1]:'');
 $('repo').value=get('am-repo')||(host?(location.pathname.split('/').length>2?location.pathname.split('/')[1]:location.hostname):'');
 $('token').value=get('am-token');if(!$('token').value)$('cfg').open=true;
 ['owner','repo','token'].forEach(function(k){$(k).oninput=function(){set('am-'+k,$(k).value.trim());};});
-$('forget').onclick=function(){$('token').value='';set('am-token','');say('토큰을 지웠어요.');};
+$('forget').onclick=function(){$('token').value='';set('am-token','');$('forget').textContent='지웠어요';setTimeout(function(){$('forget').textContent='토큰 지우기';},2000);};
 /* 서식 */
 document.execCommand('defaultParagraphSeparator',false,'p');
 dlg.querySelectorAll('.tools button').forEach(function(b){b.onmousedown=function(e){e.preventDefault();};
@@ -41,7 +41,7 @@ if(!r.ok){var err=new Error(r.status===401?'토큰이 틀렸거나 기간이 끝
 function read(){return api('application/vnd.github+json').then(function(m){return api('application/vnd.github.raw+json').then(function(list){return {sha:m.sha,list:list};});});}
 function b64(t){var u=new TextEncoder().encode(t),s='';for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);}
 function write(change,msg){return read().then(function(f){var list=change(f.list);return api('application/vnd.github+json',{method:'PUT',body:JSON.stringify({message:msg,sha:f.sha,content:b64(JSON.stringify(list,null,1))})}).then(function(){return list;});});}
-function need(){if($('owner').value&&$('repo').value&&$('token').value)return false;$('cfg').open=true;say('아래 GitHub 연결을 먼저 채워 주세요.');return true;}
+function need(){if($('owner').value&&$('repo').value&&$('token').value)return false;dlg.close();openSetting();return true;}
 $('save').onclick=function(){if(busy||need())return;var title=$('title').value.trim(),html=cleanHTML($('body').innerHTML).replace(/<cite>— 출처<\/cite>/g,'');
 if(!title||!$('body').textContent.trim())return say('제목과 본문을 모두 적어 주세요.');
 busy=true;say('올리는 중…');var id=editing||String(Date.now()),n=new Date(),today=n.getFullYear()+'.'+('0'+(n.getMonth()+1)).slice(-2)+'.'+('0'+n.getDate()).slice(-2);
@@ -63,6 +63,8 @@ var set2=document.createElement('dialog'),KEYS=[['trivia','TRIVIA'],['qna','Q&A'
 set2.className='ed';set2.setAttribute('aria-label','SETTING');
 set2.innerHTML='<div class="ed-head"><b>SETTING</b><button type="button" class="x" aria-label="닫기">×</button></div>'+KEYS.map(function(k){return '<fieldset data-k="'+k[0]+'"><legend>'+k[1]+'</legend><img alt="" hidden><label>이름<input class="nm" maxlength="30"></label><label>프로필 사진<input class="ph" type="file" accept="image/*"></label></fieldset>';}).join('')+'<div class="act"><button type="button" class="ok">저장</button></div><p role="status"></p>';
 document.body.appendChild(set2);
+set2.querySelector('.ed-head').after($('cfg'));
+function openSetting(){document.querySelector('.open-setting').click();$('cfg').open=true;}
 var q=function(s){return set2.querySelector(s);},tell=function(t){q('p').textContent=t;};
 function box(k){return q('[data-k="'+k+'"]');}
 function preview(k){var i=box(k).querySelector('img'),s=(prof[k]||{}).img;i.hidden=!s;if(s)i.src=s;}
@@ -73,7 +75,7 @@ im.onerror=function(){tell('이 그림은 열 수 없어요.');};im.src=URL.crea
 document.querySelectorAll('.open-setting').forEach(function(a){a.onclick=function(e){e.preventDefault();ready=false;tell('불러오는 중…');set2.showModal();
 fetch('profile.json?t='+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(x){prof=x;KEYS.forEach(function(k){box(k[0]).querySelector('.nm').value=(x[k[0]]||{}).name||'';box(k[0]).querySelector('.ph').value='';preview(k[0]);});ready=true;tell('');});};});
 q('.x').onclick=function(){set2.close();};
-q('.ok').onclick=function(){if(!ready||busy)return;if(!$('owner').value||!$('repo').value||!$('token').value){set2.close();$('cfg').open=true;say('GitHub 연결을 먼저 채워 주세요.');dlg.showModal();return;}
+q('.ok').onclick=function(){if(!ready||busy)return;if(!$('owner').value||!$('repo').value||!$('token').value){$('cfg').open=true;tell('GitHub 연결을 먼저 채워 주세요.');return;}
 KEYS.forEach(function(k){(prof[k[0]]=prof[k[0]]||{}).name=box(k[0]).querySelector('.nm').value.trim();});
 busy=true;tell('저장하는 중…');
 pfile().then(function(m){return m.sha;},function(e){if(e.status===404)return undefined;throw e;}).then(function(sha){return pfile({method:'PUT',body:JSON.stringify({message:'프로필 변경',sha:sha,content:b64(JSON.stringify(prof))})});}).then(function(){tell('저장했어요. 블로그에는 1~2분 뒤에 보여요.');}).catch(function(e){tell(e.message);}).then(function(){busy=false;});};
