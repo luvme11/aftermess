@@ -1,7 +1,7 @@
 /* 글쓰기 팝업 */
 (function(){
 var dlg=document.createElement('dialog');dlg.className='ed';dlg.setAttribute('aria-label','글쓰기');
-dlg.innerHTML="<div class=\"ed-head\"><b>글쓰기</b><button type=\"button\" id=\"close\" aria-label=\"닫기\">×</button></div>\n<label for=\"cat\">카테고리</label><select id=\"cat\"><option value=\"log\">LOG</option><option value=\"asset\">ASSET</option><option value=\"trivia\">TRIVIA</option><option value=\"qna\">Q&amp;A</option></select>\n<label for=\"title\">제목</label><input id=\"title\" maxlength=\"120\">\n<div class=\"tools\">\n<button type=\"button\" data-c=\"bold\"><b>B</b></button><button type=\"button\" data-c=\"italic\"><i>I</i></button><button type=\"button\" data-c=\"underline\"><u>U</u></button><button type=\"button\" data-c=\"strikeThrough\"><s>S</s></button>\n<button type=\"button\" data-b=\"h3\">소제목</button><button type=\"button\" data-b=\"blockquote\">인용</button><button type=\"button\" id=\"ex\">발췌</button><button type=\"button\" data-b=\"p\">본문</button><button type=\"button\" data-c=\"insertHorizontalRule\">구분선</button>\n</div>\n<div id=\"body\" class=\"content\" contenteditable=\"true\" aria-label=\"본문\"></div>\n<div class=\"act\"><button type=\"button\" id=\"save\">올리기</button><button type=\"button\" id=\"new\">새 글</button></div>\n<p id=\"msg\" role=\"status\"></p>\n<details><summary>올린 글 고치기 / 지우기</summary><div class=\"act\"><button type=\"button\" id=\"load\">목록 불러오기</button></div><ul id=\"list\"></ul></details>\n<details id=\"cfg\"><summary>GitHub 연결 (입력하면 이 브라우저에 바로 저장)</summary>\n<label for=\"owner\">GitHub 아이디</label><input id=\"owner\" autocomplete=\"off\">\n<label for=\"repo\">저장소 이름</label><input id=\"repo\" autocomplete=\"off\">\n<label for=\"token\">토큰 (이 브라우저에만 저장돼요. 남에게 보여주지 마세요)</label><input id=\"token\" type=\"password\" autocomplete=\"off\">\n<div class=\"act\"><button type=\"button\" id=\"forget\">토큰 지우기</button></div>\n</details>";
+dlg.innerHTML="<div class=\"ed-head\"><b>글쓰기</b><button type=\"button\" id=\"close\" aria-label=\"닫기\">×</button></div>\n<label for=\"cat\">카테고리</label><select id=\"cat\"><option value=\"log\">LOG</option><option value=\"asset\">ASSET</option><option value=\"trivia\">TRIVIA</option><option value=\"qna\">Q&amp;A</option></select>\n<label for=\"title\">제목</label><input id=\"title\" maxlength=\"120\">\n<div class=\"tools\">\n<button type=\"button\" data-c=\"bold\"><b>B</b></button><button type=\"button\" data-c=\"italic\"><i>I</i></button><button type=\"button\" data-c=\"underline\"><u>U</u></button><button type=\"button\" data-c=\"strikeThrough\"><s>S</s></button>\n<button type=\"button\" data-b=\"h3\">소제목</button><button type=\"button\" data-b=\"blockquote\">인용</button><button type=\"button\" id=\"ex\">발췌</button><button type=\"button\" data-b=\"p\">본문</button><button type=\"button\" data-c=\"insertHorizontalRule\">구분선</button><button type=\"button\" id=\"pic\">사진</button><input type=\"file\" id=\"picfile\" accept=\"image/*\" multiple hidden><label class=\"clr\">글자색<input type=\"color\" data-color=\"foreColor\" value=\"#e0525c\"></label><label class=\"clr\">배경색<input type=\"color\" data-color=\"hiliteColor\" value=\"#5a2a30\"></label><button type=\"button\" data-c=\"removeFormat\">서식 지우기</button>\n</div>\n<div id=\"exbox\" hidden><label for=\"extext\">발췌 (한 줄에 하나씩, 「이름 | 대사」. | 가 없으면 지문)</label><textarea id=\"extext\" rows=\"7\" placeholder=\"임찬희 | 꿈에서 내가 왜 웃고 갔는지 알아?\"></textarea><label for=\"excite\">출처 (선택)</label><input id=\"excite\"><div class=\"act\"><button type=\"button\" id=\"exadd\">넣기</button><button type=\"button\" id=\"exno\">취소</button></div></div>\n<div id=\"body\" class=\"content\" contenteditable=\"true\" aria-label=\"본문\"></div>\n<div class=\"act\"><button type=\"button\" id=\"save\">올리기</button><button type=\"button\" id=\"new\">새 글</button></div>\n<p id=\"msg\" role=\"status\"></p>\n<details><summary>올린 글 고치기 / 지우기</summary><div class=\"act\"><button type=\"button\" id=\"load\">목록 불러오기</button></div><ul id=\"list\"></ul></details>\n<details id=\"cfg\"><summary>GitHub 연결 (입력하면 이 브라우저에 바로 저장)</summary>\n<label for=\"owner\">GitHub 아이디</label><input id=\"owner\" autocomplete=\"off\">\n<label for=\"repo\">저장소 이름</label><input id=\"repo\" autocomplete=\"off\">\n<label for=\"token\">토큰 (이 브라우저에만 저장돼요. 남에게 보여주지 마세요)</label><input id=\"token\" type=\"password\" autocomplete=\"off\">\n<div class=\"act\"><button type=\"button\" id=\"forget\">토큰 지우기</button></div>\n</details>";
 document.body.appendChild(dlg);
 var $=function(i){return document.querySelector('dialog.ed #'+i);},editing=null,busy=false;
 function get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
@@ -16,16 +16,40 @@ $('forget').onclick=function(){$('token').value='';set('am-token','');$('forget'
 /* 서식 */
 document.execCommand('defaultParagraphSeparator',false,'p');
 dlg.querySelectorAll('.tools button').forEach(function(b){b.onmousedown=function(e){e.preventDefault();};
-b.onclick=function(){if(b.id==='ex')return excerpt();$('body').focus();if(b.dataset.c)document.execCommand(b.dataset.c);else document.execCommand('formatBlock',false,b.dataset.b);draft();};});
-function excerpt(){var s=getSelection(),t=s.rangeCount&&$('body').contains(s.anchorNode)?s.toString():'';
+b.onclick=function(){if(b.id==='ex')return excerpt();if(b.id==='pic')return $('picfile').click();$('body').focus();if(b.dataset.c)document.execCommand(b.dataset.c);else document.execCommand('formatBlock',false,b.dataset.b);draft();};});
+var last=null;
+document.addEventListener('selectionchange',function(){var s=getSelection();if(s.rangeCount&&$('body').contains(s.anchorNode))last=s.getRangeAt(0).cloneRange();});
+function back(){$('body').focus();if(last&&$('body').contains(last.startContainer)){var s=getSelection();s.removeAllRanges();s.addRange(last);}}
+dlg.querySelectorAll('[data-color]').forEach(function(i){i.onchange=function(){back();document.execCommand('styleWithCSS',false,true);document.execCommand(i.dataset.color,false,i.value);document.execCommand('styleWithCSS',false,false);draft();};});
+function excerpt(){$('extext').value=last&&$('body').contains(last.startContainer)?last.toString():'';$('excite').value='';$('exbox').hidden=false;$('extext').focus();}
+$('exno').onclick=function(){$('exbox').hidden=true;};
+$('exadd').onclick=function(){var lines=$('extext').value.trim().split('\n');if(!lines[0])return;
 var q=document.createElement('blockquote');q.className='excerpt';
-(t||'여기에 발췌할 문장').split('\n').forEach(function(l,i){if(i)q.appendChild(document.createElement('br'));q.appendChild(document.createTextNode(l));});
-var c=document.createElement('cite');c.textContent='— 출처';q.appendChild(c);
-var after=document.createElement('p');after.appendChild(document.createElement('br'));
-if(t){var r=s.getRangeAt(0);r.deleteContents();}
-var n=s.rangeCount&&$('body').contains(s.anchorNode)?s.anchorNode:null;while(n&&n.parentNode!==$('body'))n=n.parentNode;
-$('body').insertBefore(q,n?n.nextSibling:null);$('body').insertBefore(after,q.nextSibling);
-var r2=document.createRange();r2.selectNodeContents(q.firstChild.nodeType===3?q.firstChild:q);s.removeAllRanges();s.addRange(r2);draft();}
+lines.forEach(function(l){var d=document.createElement('div'),i=l.search(/[|｜]/);
+if(i>0){d.className='say';var n=document.createElement('b'),t=document.createElement('span');n.textContent=l.slice(0,i).trim();t.textContent=l.slice(i+1).trim();d.append(n,t);}
+else if(l.trim())d.textContent=l;else d.appendChild(document.createElement('br'));q.appendChild(d);});
+var src=$('excite').value.trim();if(src){var c=document.createElement('cite');c.textContent='— '+src;q.appendChild(c);}
+var n=last&&$('body').contains(last.startContainer)?last.startContainer:null;while(n&&n!==$('body')&&n.parentNode!==$('body'))n=n.parentNode;if(n===$('body'))n=null;
+if(n)n.after(q);else $('body').appendChild(q);
+var p=document.createElement('p');p.appendChild(document.createElement('br'));q.after(p);$('exbox').hidden=true;$('body').focus();getSelection().collapse(p,0);draft();};
+/* 인용·발췌 안에서 엔터는 밖으로 나가기 (안에서 줄바꿈은 Shift+Enter), 빈 인용은 지우기 키로 삭제 */
+$('body').addEventListener('beforeinput',function(e){var s=getSelection(),n=s.anchorNode,q=null;
+while(n&&n!==$('body')){if(n.nodeName==='BLOCKQUOTE')q=n;n=n.parentNode;}if(!q||!n)return;
+var enter=e.inputType==='insertParagraph',erase=e.inputType==='deleteContentBackward'&&!q.textContent.trim();if(!enter&&!erase)return;
+e.preventDefault();var p=document.createElement('p');p.appendChild(document.createElement('br'));q.after(p);if(erase)q.remove();
+var r=document.createRange();r.setStart(p,0);s.removeAllRanges();s.addRange(r);draft();});
+/* 사진: 긴 쪽 1600px로 줄여서 넣고, 올릴 때 img_post 폴더에 저장 (GIF는 그대로) */
+var up={};
+function readPic(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){if(f.type==='image/gif')return ok(r.result);
+var im=new Image();im.onerror=no;im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/webp',.88));};im.src=r.result;};r.readAsDataURL(f);});}
+$('picfile').onchange=function(){var files=[].slice.call(this.files);this.value='';say('사진을 넣는 중…');
+Promise.all(files.map(readPic)).then(function(list){var n=last&&$('body').contains(last.startContainer)?last.startContainer:null;while(n&&n!==$('body')&&n.parentNode!==$('body'))n=n.parentNode;if(n===$('body'))n=null;
+list.forEach(function(src){var p=document.createElement('p'),i=document.createElement('img');i.src=src;i.alt='';p.appendChild(i);if(n)n.after(p);else $('body').appendChild(p);n=p;});
+var t=document.createElement('p');t.appendChild(document.createElement('br'));n.after(t);$('body').focus();getSelection().collapse(t,0);say('');draft();}).catch(function(){say('열 수 없는 사진이 있어요.');});};
+function sendPics(html){var box=document.createElement('div');box.innerHTML=html;var imgs=[].slice.call(box.querySelectorAll('img[src^="data:"]'));
+return imgs.reduce(function(chain,i,k){return chain.then(function(){var src=i.getAttribute('src');if(up[src]){i.setAttribute('src',up[src]);return;}
+say('사진 올리는 중… '+(k+1)+' / '+imgs.length);var path='img_post/'+Date.now()+'-'+k+'.'+src.slice(11,src.indexOf(';')).replace('jpeg','jpg');
+return api('application/vnd.github+json',{method:'PUT',body:JSON.stringify({message:'사진 올리기',content:src.slice(src.indexOf(',')+1)})},path).then(function(){up[src]=path;i.setAttribute('src',path);});});},Promise.resolve()).then(function(){return box.innerHTML;});}
 /* 붙여넣기는 글자만 */
 $('body').addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));});
 /* TRIVIA · Q&A는 제목 없이 */
@@ -46,11 +70,11 @@ function read(){return api('application/vnd.github+json').then(function(m){retur
 function b64(t){var u=new TextEncoder().encode(t),s='';for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);}
 function write(change,msg){return read().then(function(f){var list=change(f.list);return api('application/vnd.github+json',{method:'PUT',body:JSON.stringify({message:msg,sha:f.sha,content:b64(JSON.stringify(list,null,1))})}).then(function(){return list;});});}
 function need(){if($('owner').value&&$('repo').value&&$('token').value)return false;dlg.close();openSetting();return true;}
-$('save').onclick=function(){if(busy||need())return;var title=$('title').value.trim(),html=cleanHTML($('body').innerHTML).replace(/<cite>— 출처<\/cite>/g,'');
-if(feed())title='';if(!$('body').textContent.trim()||(!feed()&&!title))return say(feed()?'본문을 적어 주세요.':'제목과 본문을 모두 적어 주세요.');
+$('save').onclick=function(){if(busy||need())return;var title=$('title').value.trim(),html=cleanHTML($('body').innerHTML).replace(/<cite>— 출처<\/cite>/g,'').replace(/<blockquote>(<br>)?<\/blockquote>/g,'');
+if(feed())title='';if((!$('body').textContent.trim()&&!$('body').querySelector('img'))||(!feed()&&!title))return say(feed()?'본문을 적어 주세요.':'제목과 본문을 모두 적어 주세요.');
 busy=true;say('올리는 중…');var id=editing||String(Date.now()),n=new Date(),today=n.getFullYear()+'.'+('0'+(n.getMonth()+1)).slice(-2)+'.'+('0'+n.getDate()).slice(-2);
-write(function(list){var old=list.filter(function(p){return p.id===id;})[0],p={id:id,cat:$('cat').value,title:title,date:old?old.date:today,html:html};
-return old?list.map(function(x){return x.id===id?p:x;}):[p].concat(list);},'글: '+(title||$('cat').value)).then(function(l){editing=id;$('save').textContent='수정하기';draft();show(l);say('올렸어요. 블로그에는 1~2분 뒤에 보여요.');}).catch(function(e){say(e.message);}).then(function(){busy=false;});};
+sendPics(html).then(function(done){html=done;return write(function(list){var old=list.filter(function(p){return p.id===id;})[0],p={id:id,cat:$('cat').value,title:title,date:old?old.date:today,html:html};
+return old?list.map(function(x){return x.id===id?p:x;}):[p].concat(list);},'글: '+(title||$('cat').value));}).then(function(l){editing=id;$('save').textContent='수정하기';draft();show(l);say('올렸어요. 블로그에는 1~2분 뒤에 보여요.');}).catch(function(e){say(e.message);}).then(function(){busy=false;});};
 function show(list){var ul=$('list');ul.textContent='';list.forEach(function(p){var li=document.createElement('li'),s=document.createElement('span'),e=document.createElement('button'),x=document.createElement('button');
 s.textContent='['+p.cat.toUpperCase()+'] '+(p.title||new DOMParser().parseFromString(p.html,'text/html').body.textContent.slice(0,30));e.type=x.type='button';e.textContent='고치기';x.textContent='지우기';
 e.onclick=function(){fill(p);draft();dlg.scrollTop=0;say('고친 뒤 수정하기를 눌러 주세요.');};
