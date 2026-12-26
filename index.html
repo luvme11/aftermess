@@ -478,25 +478,6 @@ body.cat-gallery main .card img{display:block;width:100%;height:auto;aspect-rati
 body.cat-gallery main .card a>div{padding:10px 12px}
 body.cat-gallery main .card h3{font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<script>(function(){var l=document.querySelectorAll('.records a')[1];if(l){l.classList.add('locked');l.href='#protected'}
-var P={};document.querySelectorAll('main .card').forEach(function(c){var k=c.parentNode;if(k.dataset.v!=='list'||P[k.dataset.v])return;P[k.dataset.v]=1;var n=document.createElement('article');n.className='card locked';n.innerHTML='<a href="#protected"><span class="lockbox"></span><div><small>2026.12.20</small><h3>잠긴 기록 예시</h3><p>잠긴 기록입니다.</p></div></a>';k.insertBefore(n,c.nextSibling)})})();</script>
-<script>
-/* 잠긴 글을 누르면 비밀번호 팝업 열기 */
-(function(){var now=null;
-function close(){if(now){now.classList.remove('open');now=null;}}
-function formFor(a){var c=a.closest('.card.locked');
-if(!c){document.querySelectorAll('.card.locked').forEach(function(x){if(x.querySelector('a').pathname===a.pathname)c=x;});}
-var f=document.getElementById('pvpop');if(!f){f=document.createElement('article');f.id='pvpop';f.className='post pw';f.style.display='none';f.innerHTML='<h2>잠긴 기록 예시</h2><p>접근 권한이 필요한 기록입니다.</p><input type="password" placeholder="PASSWORD" aria-label="비밀번호"><button type="button">열람</button>';document.body.appendChild(f);}return f;}
-document.addEventListener('click',function(e){
-if(now){if(e.target.closest('.x')||!now.contains(e.target)){e.preventDefault();close();}return;}
-var a=e.target.closest('.records a.locked, .card.locked a');if(!a)return;
-var f=formFor(a);if(!f)return;e.preventDefault();
-if(!f.querySelector('.x')){var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','닫기');x.textContent='×';f.appendChild(x);}
-now=f;f.classList.add('open');f.querySelector('input').focus();},true);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-addEventListener('hashchange',close);})();
-</script>
-
 <style>
 /* 갤러리 카드: 가로 그림 → 제목 → 태그 (날짜 없음) */
 body.cat-gallery main:has(>.card),body.cat-gallery main div:has(>.card){grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
@@ -609,7 +590,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 document.addEventListener('click',function(e){
 /* TRIVIA · Q&A: 글 아무 데나 누르면 오른쪽 창 열기 (링크·버튼·그림은 원래 동작) */
 var card=e.target.closest('main .card.full');
-if(card&&document.body.classList.contains('cat-feed')&&!e.target.closest('a,button,img,iframe,video')&&!String(getSelection())){var body=card.querySelector('.feed-body');if(body){open(body,null);return;}}
+if(card&&!card.classList.contains('locked')&&document.body.classList.contains('cat-feed')&&!e.target.closest('a,button,img,iframe,video')&&!String(getSelection())){var body=card.querySelector('.feed-body');if(body){open(body,null);return;}}
 if(panel&&!panel.contains(e.target)&&!e.target.closest('.feed-more,.zoom'))close();});
 addEventListener('hashchange',close);})();
 </script>
