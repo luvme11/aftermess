@@ -134,4 +134,29 @@ KEYS.forEach(function(k){(prof[k[0]]=prof[k[0]]||{}).name=box(k[0]).querySelecto
 busy=true;tell('저장하는 중…');
 pfile().then(function(m){return m.sha;},function(e){if(e.status===404)return undefined;throw e;}).then(function(sha){return pfile({method:'PUT',body:JSON.stringify({message:'프로필 변경',sha:sha,content:b64(JSON.stringify(prof.me))})});}).then(function(){tell('저장했어요. 블로그에는 1~2분 뒤에 보여요.');}).catch(function(e){tell(e.message);}).then(function(){busy=false;});};
 addEventListener('hashchange',function(){set2.close();});
+/* SETTING: 사이트 이름 · 파비콘 (site.json에 저장) */
+var site={},sready=false,ssha,brand=document.querySelector('.brand'),baseTitle=document.title,baseLabel=brand.getAttribute('aria-label');
+function applySite(x){var name=x.title||'',text=!!name&&x.header!==false,l=document.querySelector('link[rel="icon"]');
+document.title=name||baseTitle;brand.setAttribute('aria-label',name||baseLabel);brand.textContent=text?name:'';
+brand.style.cssText=text?'background:none;aspect-ratio:auto;width:auto;font-size:20px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0':'';
+if(x.icon){if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l);}l.href=x.icon;}else if(l)l.remove();
+set('am-site',JSON.stringify(x));}
+try{if(get('am-site'))applySite(JSON.parse(get('am-site')));}catch(e){}
+fetch('site.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(x){if(x)applySite(x);}).catch(function(){});
+var sf=document.createElement('fieldset');
+sf.innerHTML='<legend>사이트</legend><label>사이트 이름<input class="tt" maxlength="40" placeholder="AFTERMESS"></label><label style="display:flex;gap:8px;align-items:center"><input class="hd" type="checkbox" style="width:auto">맨 위 로고도 이 이름 글자로 바꾸기</label><label>파비콘<input class="fv" type="file" accept="image/*"></label><img alt="파비콘 미리보기" hidden style="width:48px;height:48px;border-radius:0;margin-top:8px"><div class="act"><button type="button" class="fvx">파비콘 빼기</button><button type="button" class="ssave">사이트 저장</button></div><p role="status"></p>';
+set2.insertBefore(sf,box('me'));
+var sq=function(s){return sf.querySelector(s);},stell=function(t){sq('p').textContent=t;};
+function sfile(accept,o){return api(accept,o,'site.json');}
+function sicon(){var i=sq('img');i.hidden=!site.icon;if(site.icon)i.src=site.icon;}
+function loadSite(){sready=false;ssha=undefined;site={};sq('.tt').value='';sq('.hd').checked=true;sq('.fv').value='';sicon();
+if(!$('owner').value||!$('repo').value||!$('token').value)return stell('GitHub 연결을 먼저 채워 주세요.');stell('불러오는 중…');
+sfile('application/vnd.github+json').then(function(m){ssha=m.sha;return sfile('application/vnd.github.raw+json');}).catch(function(e){if(e.status===404)return {};throw e;}).then(function(x){site=x;sq('.tt').value=x.title||'';sq('.hd').checked=x.header!==false;sicon();sready=true;stell('');}).catch(function(e){stell(e.message);});}
+sq('.fv').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();
+im.onload=function(){var c=document.createElement('canvas'),k=128/Math.max(im.width,im.height),w=im.width*k,h=im.height*k;c.width=c.height=128;c.getContext('2d').drawImage(im,(128-w)/2,(128-h)/2,w,h);site.icon=c.toDataURL('image/png');sicon();URL.revokeObjectURL(im.src);stell('사이트 저장을 눌러야 반영돼요.');};
+im.onerror=function(){stell('이 그림은 열 수 없어요.');};im.src=URL.createObjectURL(f);};
+sq('.fvx').onclick=function(){delete site.icon;sq('.fv').value='';sicon();stell('사이트 저장을 눌러야 반영돼요.');};
+sq('.ssave').onclick=function(){if(busy)return;if(!sready)return loadSite();var out={title:sq('.tt').value.trim(),header:sq('.hd').checked};if(site.icon)out.icon=site.icon;busy=true;stell('저장하는 중…');
+sfile('application/vnd.github+json',{method:'PUT',body:JSON.stringify({message:'사이트 설정 변경',sha:ssha,content:b64(JSON.stringify(out))})}).then(function(r){ssha=r.content.sha;site=out;applySite(out);stell('저장했어요. 다른 사람에게는 1~2분 뒤에 보여요.');}).catch(function(e){stell(e.message);}).then(function(){busy=false;});};
+document.querySelectorAll('.open-setting').forEach(function(a){a.addEventListener('click',loadSite);});
 })();
