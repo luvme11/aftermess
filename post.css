@@ -1,0 +1,11 @@
+.content h3{margin:28px 0 12px}
+.content hr{border:0;width:40px;height:1px;background:var(--red);margin:32px auto}
+.content blockquote{border:0;border-left:3px solid var(--red);background:var(--panel);padding:16px 20px;margin:18px 0}
+.content blockquote.excerpt{position:relative;border:1px solid var(--line);padding:52px 32px 30px;margin:32px 0;text-align:center;line-height:2;color:#eee;overflow-wrap:anywhere}
+.content blockquote.excerpt::before{content:'\201C';position:absolute;top:6px;left:0;right:0;font:900 48px/1 Georgia,serif;color:var(--red)}
+.content blockquote.excerpt::after{content:'';position:absolute;right:16px;top:16px;width:9px;height:28px;background:var(--red);clip-path:polygon(50% 0,58% 32%,100% 37%,58% 43%,50% 100%,42% 43%,0 37%,42% 32%)}
+.content blockquote.excerpt cite{display:block;margin-top:18px;font-style:normal;font-size:11px;letter-spacing:2px;color:var(--dim)}
+.gp{padding:22px;cursor:default}
+.gp h3{color:#fff;font-size:18px;margin:0 0 2px}
+.gp .content{margin-top:14px;text-align:left}
+.card.gp .content p{display:block;overflow:visible;font-size:14px;color:var(--text)}
