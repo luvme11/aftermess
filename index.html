@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AFTERMESS</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=next">
 <link rel="stylesheet" href="post.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 </head>
@@ -26,16 +26,18 @@
   <div class="duo">
     <label class="flip">
       <input type="checkbox">
-      <!-- src에 인물 그림 주소 넣기 (배경이 투명한 PNG여야 실루엣이 예쁘게 나와요) -->
-      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20400%27%3E%3Cpath%20d%3D%27M150%2060c-52%200-80%2038-76%2092%202%2030%2014%2058%2034%2076l-4%2030C50%20275%2020%20305%2010%20400h280c-10-95-40-125-94-142l-4-30c20-18%2032-46%2034-76%204-54-24-92-76-92z%27/%3E%3C/svg%3E" alt="">
-      <em>01</em>
+      <!-- sil: 누르기 전 실루엣 / col: 눌렀을 때 그림 -->
+      <img class="sil" src="img4/pair7.webp" alt="">
+      <img class="col" src="img4/pair7_on.webp" alt="">
+      <em>7</em>
       <div><b>NAME A</b><span>성별 · 키 · 출신</span><small>역할</small></div>
     </label>
     <label class="flip">
       <input type="checkbox">
-      <!-- src에 인물 그림 주소 넣기 (배경이 투명한 PNG여야 실루엣이 예쁘게 나와요) -->
-      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20400%27%3E%3Cpath%20d%3D%27M150%2060c-52%200-80%2038-76%2092%202%2030%2014%2058%2034%2076l-4%2030C50%20275%2020%20305%2010%20400h280c-10-95-40-125-94-142l-4-30c20-18%2032-46%2034-76%204-54-24-92-76-92z%27/%3E%3C/svg%3E" alt="">
-      <em>02</em>
+      <!-- sil: 누르기 전 실루엣 / col: 눌렀을 때 그림 -->
+      <img class="sil" src="img4/pair12.webp" alt="">
+      <img class="col" src="img4/pair12_on.webp" alt="">
+      <em>12</em>
       <div><b>NAME B</b><span>성별 · 키 · 출신</span><small>역할</small></div>
     </label>
   </div>
@@ -43,7 +45,7 @@
     <div class="tl pp pp-a">
       <div class="tl-body ">
         <i class="tl-art" aria-hidden="true"></i>
-        <div class="tl-era"><b>NAME A</b><span>01</span><span>0000 — 0000 ↘</span></div>
+        <div class="tl-era"><b>NAME A</b><span>7</span><span>0000 — 0000 ↘</span></div>
         <ol>
           <li class="r" tabindex="0"><time><b>0000</b> 00. 00</time><i></i><strong>사건 제목</strong><p>여기에 자세한 내용을 적어요.</p></li>
           <li class="" tabindex="0"><time><b>0000</b> 00. 00</time><i></i><strong>사건 제목</strong><p>여기에 자세한 내용을 적어요.</p></li>
@@ -56,7 +58,7 @@
     <div class="tl pp pp-b">
       <div class="tl-body dk">
         <i class="tl-art" aria-hidden="true"></i>
-        <div class="tl-era"><span>0000 — 0000 ↘</span><span>02</span><b>NAME B</b></div>
+        <div class="tl-era"><span>0000 — 0000 ↘</span><span>12</span><b>NAME B</b></div>
         <ol>
           <li class="r" tabindex="0"><time><b>0000</b> 00. 00</time><i></i><strong>사건 제목</strong><p>여기에 자세한 내용을 적어요.</p></li>
           <li class="" tabindex="0"><time><b>0000</b> 00. 00</time><i></i><strong>사건 제목</strong><p>여기에 자세한 내용을 적어요.</p></li>
@@ -71,7 +73,7 @@
         
         <div class="tl-era"><b>함께한 시간</b><span>TOGETHER</span><span>0000 — 0000 ↘</span></div>
         <!-- 함께한 시간 배너: src의 주소를 원하는 그림 주소로 바꾸세요 -->
-        <figure class="pp-banner"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%20300%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23666%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23222%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27600%27%20height%3D%27300%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27300%27%20y%3D%27156%27%20text-anchor%3D%27middle%27%20font-size%3D%2718%27%20fill%3D%27%23ccc%27%3E%EB%B0%B0%EB%84%88%20%EC%9D%B4%EB%AF%B8%EC%A7%80%3C/text%3E%3C/svg%3E" alt=""></figure>
+        <figure class="pp-banner"><img src="img4/pair_together.webp" alt=""></figure>
         <ol>
           <li class="r" tabindex="0"><time><b>0000</b> 00. 00</time><i></i><strong>사건 제목</strong><p>여기에 자세한 내용을 적어요.</p></li>
           <li class="" tabindex="0"><time><b>0000</b> 00. 00</time><i></i><strong>사건 제목</strong><p>여기에 자세한 내용을 적어요.</p></li>
@@ -185,7 +187,7 @@
   <aside class="side">
     <h2>INDEX</h2>
     <button type="button" class="see-world" data-p="world" aria-pressed="false">WORLD</button>
-    <details class="sub"><summary>PAIR</summary><button type="button" class="see-world" data-p="pair" aria-pressed="false">01 × 02</button><button type="button" class="see-world" data-p="pair1" aria-pressed="false">01</button><button type="button" class="see-world" data-p="pairo" aria-pressed="false">01 OTHER</button><button type="button" class="see-world" data-p="pair2" aria-pressed="false">02</button><button type="button" class="see-world" data-p="pair2o" aria-pressed="false">02 OTHER</button></details>
+    <details class="sub"><summary>PAIR</summary><button type="button" class="see-world" data-p="pair" aria-pressed="false">7 × 12</button><button type="button" class="see-world" data-p="pair1" aria-pressed="false">7</button><button type="button" class="see-world" data-p="pairo" aria-pressed="false">7 OTHER</button><button type="button" class="see-world" data-p="pair2" aria-pressed="false">12</button><button type="button" class="see-world" data-p="pair2o" aria-pressed="false">12 OTHER</button></details>
     <button type="button" class="see-world" data-p="ww" aria-pressed="false">W.W</button>
     <nav><ul><li><a href="#list">분류 전체보기 <span class="c_cnt">(0)</span></a><ul><li><a href="#log">LOG <span class="c_cnt">(0)</span></a></li><li><a href="#asset">ASSETS <span class="c_cnt">(0)</span></a></li><li><a href="#aftermess">Aftermess</a></li><li><a href="#trivia">TRIVIA <span class="c_cnt">(0)</span></a></li><li><a href="#qna">Q&amp;A <span class="c_cnt">(0)</span></a></li><li><a href="#setting" class="open-setting">SETTING</a></li></ul></li></ul></nav>
   </aside>
@@ -203,6 +205,25 @@
     <div data-v="trivia"><div class="list-head">TRIVIA <em>0 RECORDS</em></div></div><div data-v="trivia"></div>
     <div data-v="qna"><div class="list-head">Q&amp;A <em>0 RECORDS</em></div></div><div data-v="qna"></div>
     <div data-v="guest"><div class="comments"><p>방명록 영역 (티스토리에서 자동 생성)</p></div></div>
+
+    <div data-v="next" style="display:none">
+<article class="nx">
+<div class="nx-card">
+<div class="nx-info"><div class="nx-mark"><i>↘</i><span>UP NEXT<br>&nbsp;&nbsp;&nbsp;AFTERMESS</span></div><h3>NEXT<b>.</b></h3><hr><small>Entry-Fragger</small><strong>7</strong><em>W.W</em></div>
+<div class="nx-art"><img src="img4/next7.webp" alt="7의 뒷모습"><i class="nx-corner"></i>
+<a class="nx-song" data-id="wsEOzUV64vk" href="https://www.youtube.com/watch?v=wsEOzUV64vk" target="_blank" rel="noopener"><i>▶︎</i><span><b>추천곡</b><small></small></span></a><time>2026.10.31</time></div>
+</div>
+<a class="nx-web" href="https://slashpage.com/qwerty" target="_blank" rel="noopener"><span>WEBPAGE</span><em>↗︎</em></a>
+</article>
+<article class="nx">
+<div class="nx-card">
+<div class="nx-info"><div class="nx-mark"><i>↘</i><span>UP NEXT<br>&nbsp;&nbsp;&nbsp;AFTERMESS</span></div><h3>NEXT<b>.</b></h3><hr><small>Entry-Fragger</small><strong>12</strong><em>W.W</em></div>
+<div class="nx-art"><img src="img4/next12.webp" alt="12의 뒷모습"><i class="nx-corner"></i>
+<a class="nx-song" data-id="qGmaaio5aks" href="https://www.youtube.com/watch?v=qGmaaio5aks" target="_blank" rel="noopener"><i>▶︎</i><span><b>추천곡</b><small></small></span></a><time>2027.12.25</time></div>
+</div>
+<a class="nx-web" href="https://slashpage.com/qwerty" target="_blank" rel="noopener"><span>WEBPAGE</span><em>↗︎</em></a>
+</article>
+</div>
 
     <div data-v="asset"><div class="list-head">ASSETS <em>0 RECORDS</em></div></div><div data-v="asset"></div>
       </main>
@@ -405,8 +426,8 @@
 <div class="po-name"><span><b>악시온 키스</b> Axion Keith</span><span>2월 9일생 &nbsp;·&nbsp; RH+A</span></div>
 </details>
 <footer class="po-foot">
-<small>qwerty<br>2026.10.31</small><span class="inf">∞</span>
-<span>AFTERMESS</span><span>No. &nbsp; 004</span>
+<small>qwerty<br>2027.12.25</small><span class="inf">∞</span>
+<span>AFTERMESS</span><span>No. &nbsp; 029</span>
 <i></i><span style="font-size:18px">© ↘</span>
 </footer>
 </div>
@@ -462,7 +483,7 @@ function tlToggle(e){var li=e.target.closest('.tl li');if(li)li.setAttribute('ar
 document.addEventListener('click',function(e){if(!String(getSelection()))tlToggle(e);});
 document.addEventListener('keydown',function(e){if(e.key=='Enter')tlToggle(e);});
 </script>
-<script>function show(){var v=location.hash.slice(1)||'home';var S;var AH=document.querySelector('[data-v="asset"] .list-head');if(AH)AH.firstChild.textContent=(S||'ASSETS')+' ';if(S)v='asset';var N=/^(log|asset)$/.test(v)?({asset:'ASSETS',qna:'Q&A'}[v]||v.toUpperCase()):'';if(v=='log')v='list';if(N){var H=document.querySelector('.list-head');H.firstChild.textContent=N+' '}document.body.classList.toggle('cat-list',v=='list');document.body.classList.toggle('cat-gallery',v=='asset');document.body.classList.toggle('cat-feed',v=='trivia'||v=='qna');document.body.id=v=='home'?'tt-body-index':'tt-body-page';document.querySelectorAll('[data-v]').forEach(function(e){e.style.display=e.dataset.v==v?'':'none'});document.querySelector('.menu').open=false;scrollTo(0,0)}addEventListener('hashchange',show);show()</script>
+<script>function show(){var v=location.hash.slice(1)||'home';var S;var AH=document.querySelector('[data-v="asset"] .list-head');if(AH)AH.firstChild.textContent=(S||'ASSETS')+' ';if(S)v='asset';var N=/^(log|asset)$/.test(v)?({asset:'ASSETS',qna:'Q&A'}[v]||v.toUpperCase()):'';if(v=='log')v='list';if(N){var H=document.querySelector('.list-head');H.firstChild.textContent=N+' '}document.body.classList.toggle('cat-list',v=='list'||v=='next');document.body.classList.toggle('cat-gallery',v=='asset');document.body.classList.toggle('cat-feed',v=='trivia'||v=='qna');document.body.id=v=='home'?'tt-body-index':'tt-body-page';document.querySelectorAll('[data-v]').forEach(function(e){e.style.display=e.dataset.v==v?'':'none'});document.querySelector('.menu').open=false;scrollTo(0,0)}addEventListener('hashchange',show);show()</script>
 <script>
 /* 01 인물 파일: 도입부, 인물 칸 */
 document.addEventListener('click',function(e){var b=e.target.closest('.p01 button');if(!b)return;var r=b.closest('.p01');
@@ -538,7 +559,7 @@ body.cat-list:not(#tt-body-index) .side>:not(h2):not(nav),body.cat-gallery:not(#
 </style>
 <script>
 /* 오른쪽 위 화살표: 누르면 카테고리 홈으로 */
-document.querySelector('.menu summary').addEventListener('click',function(e){e.preventDefault();var h=location.hash.slice(1);location.hash=(!h||h==='home')?'list':'home';});
+document.querySelector('.menu summary').addEventListener('click',function(e){e.preventDefault();var h=location.hash.slice(1);location.hash=(!h||h==='home')?'next':'home';});
 </script>
 <script>
 /* 카테고리 페이지의 왼쪽 제목은 CATEGORY */
@@ -854,6 +875,7 @@ body.cat-gallery main .paging.scrolling{display:none}
 .am-yt div{padding:14px 18px;font-size:13px;color:var(--dim)}
 .am-yt b{display:block;font-size:15px;font-weight:500;color:#fff}
 </style>
+<script src="music.js"></script>
 <script src="common.js"></script>
 <script src="posts.js"></script>
 <script src="write.js"></script>

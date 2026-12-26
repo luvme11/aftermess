@@ -625,3 +625,82 @@ body:not(#tt-body-index) .wrap{display:block;max-width:860px}
 .p01.p02 .p01-crew button.c12[aria-pressed=true]{background-image:url(img4/ww12_02_on_fit.webp)}
 .po .po-ban.b02{background-image:url(img4/ban02.webp)}
 .p01.p02 .p01-crew button.c12 b{color:#111}
+
+/* 페어 카드: 실루엣 → 누르면 빨간 배경 그림 */
+.flip img.sil,.flip img.col{filter:none;transition:opacity .5s}
+.flip img.col{opacity:0}
+.flip input:checked~img.col{opacity:1}
+.flip input:checked~img.sil{opacity:0}
+/* 페어 서사의 투명 그림 */
+.tl.pp-a .tl-art{aspect-ratio:832/1024;background:url(img4/pair7_clear.webp) center/contain no-repeat}
+.tl.pp-b .dk .tl-art{aspect-ratio:832/1216;background:url(img4/pair12_clear.webp) center/contain no-repeat}
+
+/* 카드는 효과 없이 바로 바뀌기 */
+.flip img,.flip img.sil,.flip img.col,.flip div,.flip em{transition:none}
+/* 서사 인물 그림 흑백 */
+.tl.pp-a .tl-art,.tl.pp-b .dk .tl-art{filter:grayscale(1)}
+/* 함께한 시간 배너: 얼굴이 잘리지 않게 위쪽 기준 */
+.pp-banner img{object-position:center 10%}
+/* 메인 홈에서는 글쓰기 버튼 숨김 */
+#tt-body-index .write{display:none}
+
+/* 배경 음악 플레이어 */
+.bgm{position:fixed;left:12px;bottom:12px;z-index:40;width:min(280px,calc(100vw - 24px));font-size:12px;color:#ddd}
+.bgm[hidden]{display:none}
+.bgm button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:6px;line-height:1}
+.bgm .b-panel{background:#101010;border:1px solid #333}
+.bgm .b-fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility .35s}
+.bgm.open .b-fold{grid-template-rows:1fr;visibility:visible}
+.bgm .b-fold>div{min-height:0;overflow:hidden}
+.bgm .b-video{aspect-ratio:16/9;background:#000}
+.bgm .b-video iframe{width:100%;height:100%;border:0;display:block}
+.bgm .b-list{list-style:none;margin:0;padding:4px 0;max-height:150px;overflow:auto}
+.bgm .b-list button{width:100%;text-align:left;padding:6px 10px}
+.bgm .b-list button[aria-current=true]{color:var(--red)}
+.bgm .b-title{padding:9px 10px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:2px solid var(--red)}
+.bgm .b-row{display:flex;align-items:center;gap:2px;padding:2px 4px 6px}
+.bgm input[type=range]{flex:1;min-width:0;accent-color:var(--red)}
+.bgm .b-open{transition:transform .35s}.bgm.open .b-open{transform:rotate(180deg)}
+.bgm .b-mini{display:none;width:36px;height:36px;background:#101010;border:1px solid #444}
+.bgm.mini{width:auto}.bgm.mini .b-mini{display:block}
+.bgm.mini .b-panel{position:absolute;visibility:hidden;width:1px;height:1px;overflow:hidden}
+/* 글 안의 유튜브 영상 */
+.yt{aspect-ratio:16/9;margin:14px 0}.yt iframe{width:100%;height:100%;border:0;display:block}
+.ed .song{display:grid;grid-template-columns:1fr 2fr;gap:4px;margin-bottom:4px}
+
+/* 카테고리 홈 카드 */
+.nx{container-type:inline-size;margin:0 0 24px;background:#0b0b0b;border:1px solid #262626;text-align:left}
+.nx-card{display:grid;grid-template-columns:30% 1fr}
+.nx-info{padding:4cqw 3cqw;border-right:1px solid #262626;min-width:0}
+.nx-mark{display:flex;gap:8px;font-size:max(9px,1.3cqw);letter-spacing:.2em;color:#888;line-height:1.6}.nx-mark i{font-style:normal;font-size:max(14px,2.4cqw);color:#fff}
+.nx .nx-info h3{margin:3cqw 0 2cqw;font-size:11cqw;line-height:1;font-weight:900;letter-spacing:-.04em;color:#eee}.nx h3 b{color:var(--red)}
+.nx-info hr{border:0;height:1px;background:linear-gradient(90deg,var(--red) 16%,#333 16%);margin:0 0 2.4cqw}
+.nx-info small{display:block;font-size:max(9px,1.2cqw);letter-spacing:.2em;color:#999}
+.nx-info strong{display:block;margin-top:1.4cqw;font-size:5cqw;line-height:1.1;color:#eee}
+.nx-art{position:relative;aspect-ratio:556/324;overflow:hidden}
+.nx-art img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.nx-art::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000c)}
+.nx-corner{position:absolute;inset:10px;z-index:1;pointer-events:none;background:linear-gradient(#fff,#fff) left top,linear-gradient(#fff,#fff) left top,linear-gradient(#fff,#fff) right top,linear-gradient(#fff,#fff) right top,linear-gradient(#fff,#fff) left bottom,linear-gradient(#fff,#fff) left bottom,linear-gradient(#fff,#fff) right bottom,linear-gradient(#fff,#fff) right bottom;background-repeat:no-repeat;background-size:14px 1px,1px 14px}
+.nx-song{position:absolute;z-index:2;left:5cqw;bottom:3cqw;display:flex;align-items:center;gap:10px;color:#ccc;font-size:max(9px,1.3cqw);letter-spacing:.15em}
+.nx-song i{font-style:normal;width:max(24px,4cqw);height:max(24px,4cqw);border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.nx-song b{display:block;color:#fff}
+.nx-art time{position:absolute;z-index:2;right:3cqw;bottom:3cqw;font-size:max(10px,1.5cqw);font-weight:800;color:#fff}
+.nx-web{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid #262626;padding:12px 16px;cursor:pointer;color:#ddd;font:700 11px/1 inherit;letter-spacing:.35em}
+.nx-web span::before{content:'';display:inline-block;width:6px;height:6px;background:var(--red);margin-right:10px}.nx-web em{font-style:normal;color:#888}
+@media(max-width:560px){.nx-card{display:flex;flex-direction:column-reverse}.nx-info{border-right:0;padding:16px}.nx .nx-info h3{font-size:56px}.nx-info strong{font-size:26px}}
+.nx-song span{min-width:0;max-width:55cqw}.nx-song b,.nx-song small{display:block;font-size:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-v="next"]{padding-bottom:120px}
+
+/* NEXT 카드 왼쪽 글씨 */
+.nx-card{grid-template-columns:28% 1fr}
+.nx .nx-info{padding:3.4cqw 2.3cqw}
+.nx .nx-mark{font-size:max(8px,1cqw)}
+.nx .nx-info h3{margin:2.2cqw 0 2.4cqw;font-size:8.4cqw;letter-spacing:-.06em;white-space:nowrap}
+.nx .nx-info hr{margin:0 0 2cqw}
+.nx .nx-info small{font-size:max(8px,1.05cqw);color:#a08a8a}
+.nx .nx-info strong{margin-top:1cqw;font-size:4.4cqw;letter-spacing:-.03em}
+.nx-info em{display:block;margin-top:1.2cqw;font-style:normal;font-weight:600;font-size:max(8px,1cqw);letter-spacing:.2em;color:#999}
+@media(max-width:560px){.nx-card{display:flex}.nx .nx-info{padding:16px}.nx .nx-info h3{font-size:52px;margin:12px 0}.nx .nx-info strong{font-size:28px}}
+.nx .nx-info hr{border:0;height:2px;background:linear-gradient(90deg,#c42b2b 16%,#333 16%) !important;opacity:1}
+.nx .nx-info h3 b{display:inline-block;width:.16em;height:.16em;margin-left:.02em;border-radius:50%;background:var(--red);font-size:inherit;color:transparent;overflow:hidden;line-height:1;vertical-align:baseline}
+.nx a.nx-web{font-size:10px;font-weight:700;line-height:1}

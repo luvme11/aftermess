@@ -8,7 +8,10 @@ function tagBox(p,c){var d=el('div',c);p.tags.forEach(function(t){var a=el('a','
 function tools(p){var box=el('span','own'),e=el('button','','수정'),x=el('button','','삭제');e.type=x.type='button';
 e.onclick=function(){window.editPost(p.id);};x.onclick=function(ev){ev.stopPropagation();if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='정말 삭제';return;}
 x.disabled=true;window.deletePost(p.id).then(function(){location.hash=p.cat;}).catch(function(err){x.disabled=false;x.textContent=err.message;});};box.append(e,x);return box;}
-function body(p){var d=el('div','content');d.innerHTML=cleanHTML(p.html||opened[p.id]||'');return d;}
+/* 유튜브 링크만 있는 줄은 영상으로 보여줘요 */
+function videos(d){d.querySelectorAll('p,div').forEach(function(n){if(n.querySelector('img,p,div'))return;var id=ytId(n.textContent);if(!id)return;
+var w=el('div','yt'),f=el('iframe');f.src='https://www.youtube.com/embed/'+id;f.title='YouTube';f.loading='lazy';f.allow='encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.appendChild(f);n.replaceWith(w);});}
+function body(p){var d=el('div','content');d.innerHTML=cleanHTML(p.html||opened[p.id]||'');videos(d);return d;}
 function shut(p){return !!p.lock&&opened[p.id]==null;}
 /* 비밀번호 팝업 */
 var pop=null;
