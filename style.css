@@ -618,3 +618,8 @@ body:not(#tt-body-index) .wrap{display:block;max-width:860px}
 .menu .drop nav>ul>li>ul{padding-left:0;color:inherit}
 .menu .drop nav li li{padding:5px 0}
 .menu .drop .c_cnt{margin-left:6px;font-size:12px;color:var(--dim)}
+/* 12번 칸 */
+.p01 .p01-crew button.c12{background-image:url(img1/ww12.webp)}
+.p01 .p01-crew button.c12[aria-pressed=true]{background-image:url(img1/ww12_on.webp)}
+.p01.p02 .p01-crew button.c12{background-image:url(img1/ww12_02.webp)}
+.p01.p02 .p01-crew button.c12[aria-pressed=true]{background-image:url(img1/ww12_02_on.webp)}

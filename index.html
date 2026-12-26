@@ -299,7 +299,7 @@
 <div class="p01-story"><p>2080년 10월 31일, 할로윈의 뉴욕. 평소보다 시끌벅적한 인파 사이로 별안간 총성도 없이 탄피 하나가 당신의 머리 옆에 박힌다. 아무것도 모르고 할로윈을 즐기는 사람들 사이에서, 동시에 7이 당신의 목을 쥐고 끌어낸다.</p><p><b>"아, 구해 주려던 거였는데."</b> ……손이나 풀어줘.</p></div>
 </div>
 </div>
-<details class="p01-sec"><summary><div class="p01-h" style="margin:0;display:block"><h3>Personnel</h3><small>주요 인물 · 12 · 칸을 누르면 정보 열람</small></div><em>눌러서 열기 / 닫기<i></i></em></summary>
+<details class="p01-sec"><summary><div class="p01-h" style="margin:0;display:block"><h3>Personnel</h3><small>주요 인물 · 13 · 칸을 누르면 정보 열람</small></div><em>눌러서 열기 / 닫기<i></i></em></summary>
 <div class="p01-crew">
 <button type="button" class="c0" aria-pressed="false"><b>00</b><span><strong>ZERO</strong>Male · 188cm · SGP<br><em>Commander</em></span></button>
 <button type="button" class="c1" aria-pressed="false"><b>01</b><span><strong>ONE</strong>Male · 194cm · CZE<br><em>Anchor</em></span></button>
@@ -313,6 +313,7 @@
 <button type="button" class="c9" aria-pressed="false"><b>09</b><span><strong>NINE</strong>Male · 186cm · KOR<br><em>Lurker</em></span></button>
 <button type="button" class="c10" aria-pressed="false"><b>10</b><span><strong>TEN</strong>Male · 188cm · ITA<br><em>Specialist</em></span></button>
 <button type="button" class="c11" aria-pressed="false"><b>11</b><span><strong>ELEVEN</strong>Male · 189cm · GBR<br><em>Scout</em></span></button>
+<button type="button" class="c12" aria-pressed="false"><b>12</b><span><strong>TWELVE</strong>Female · 158cm · KOR<br><em>Entry-Fragger</em></span></button>
 </div></details>
 <div class="p01-foot"><i></i><span>© ↘</span></div>
 </div>
@@ -356,7 +357,7 @@
 <div class="p01-story"><p>2080년 10월 31일, 할로윈의 뉴욕. 평소보다 시끌벅적한 인파 사이로 별안간 총성도 없이 탄피 하나가 당신의 머리 옆에 박힌다. 아무것도 모르고 할로윈을 즐기는 사람들 사이에서, 동시에 7이 당신의 목을 쥐고 끌어낸다.</p><p><b>"아, 구해 주려던 거였는데."</b> ……손이나 풀어줘.</p></div>
 </div>
 </div>
-<details class="p01-sec"><summary><div class="p01-h" style="margin:0;display:block"><h3>Personnel</h3><small>주요 인물 · 12 · 칸을 누르면 정보 열람</small></div><em>눌러서 열기 / 닫기<i></i></em></summary>
+<details class="p01-sec"><summary><div class="p01-h" style="margin:0;display:block"><h3>Personnel</h3><small>주요 인물 · 13 · 칸을 누르면 정보 열람</small></div><em>눌러서 열기 / 닫기<i></i></em></summary>
 <div class="p01-crew">
 <button type="button" class="c0" aria-pressed="false"><b>00</b><span><strong>ZERO</strong>Male · 188cm · SGP<br><em>Commander</em></span></button>
 <button type="button" class="c1" aria-pressed="false"><b>01</b><span><strong>ONE</strong>Male · 194cm · CZE<br><em>Anchor</em></span></button>
@@ -370,6 +371,7 @@
 <button type="button" class="c9" aria-pressed="false"><b>09</b><span><strong>NINE</strong>Male · 186cm · KOR<br><em>Lurker</em></span></button>
 <button type="button" class="c10" aria-pressed="false"><b>10</b><span><strong>TEN</strong>Male · 188cm · ITA<br><em>Specialist</em></span></button>
 <button type="button" class="c11" aria-pressed="false"><b>11</b><span><strong>ELEVEN</strong>Male · 189cm · GBR<br><em>Scout</em></span></button>
+<button type="button" class="c12" aria-pressed="false"><b>12</b><span><strong>TWELVE</strong>Female · 158cm · KOR<br><em>Entry-Fragger</em></span></button>
 </div></details>
 <div class="p01-foot"><i></i><span>© ↘</span></div>
 </div>
@@ -449,9 +451,10 @@
 function home(){return document.body.id=='tt-body-index';}
 function set(k){now=k;box.innerHTML='';if(k){var src=k=='world'?document.querySelector('.pair .world'):k=='pair'?document.querySelector('.pair .pairbox'):null;box.appendChild(src?src.cloneNode(true):document.getElementById('p-'+k).content.cloneNode(true));}
 m.classList.toggle('show-panel',!!k);bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p==k);});}
-bs.forEach(function(b){b.onclick=function(){set(now==b.dataset.p&&!home()?'':b.dataset.p);};});
+bs.forEach(function(b){b.onclick=function(){set(now==b.dataset.p&&!home()?'':b.dataset.p);try{history.replaceState({p:now},'');}catch(e){}};});
 function reset(){set(home()?'world':'');}
-setTimeout(reset);addEventListener('hashchange',function(){setTimeout(reset);});})();
+/* 새로고침하면 보고 있던 INDEX 화면 그대로 */
+setTimeout(function(){var k=history.state&&history.state.p;if(typeof k==='string')set(k);else reset();});addEventListener('hashchange',function(){setTimeout(reset);});})();
 </script>
 <script>
 /* 타임라인: 누른 사건만 열기/닫기 */
