@@ -592,7 +592,8 @@ function close(){if(!panel)return;panel.remove();panel=null;if(opener)opener.foc
 function open(body,btn){close();opener=btn;panel=document.createElement('aside');panel.className='peek';
 var bar=document.createElement('div'),x=document.createElement('button'),go=document.createElement('a');
 bar.className='peek-bar';x.type='button';x.textContent='»';x.setAttribute('aria-label','닫기');x.onclick=close;
-go.href=body.querySelector('.feed-who a').href;go.textContent='글로 이동 ↗';bar.appendChild(x);bar.appendChild(go);
+var id=body.querySelector('.feed-who a').hash.slice(3),mine=false;try{mine=!!localStorage.getItem('am-token');}catch(err){}
+go.href='#';go.textContent='글 수정';go.onclick=function(e){e.preventDefault();e.stopPropagation();close();window.editPost(id);};bar.appendChild(x);if(mine)bar.appendChild(go);
 var full=body.querySelector('.content').cloneNode(true);full.classList.remove('clip');
 panel.appendChild(bar);panel.appendChild(full);document.body.appendChild(panel);x.focus({preventScroll:true});}
 var ro=new ResizeObserver(function(list){list.forEach(function(en){var c=en.target.parentNode;if(!c||c.classList.contains('clip')||c.scrollHeight<=480)return;

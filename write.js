@@ -74,7 +74,7 @@ $('save').onclick=function(){if(busy||need())return;var title=$('title').value.t
 if(feed())title='';if((!$('body').textContent.trim()&&!$('body').querySelector('img'))||(!feed()&&!title))return say(feed()?'본문을 적어 주세요.':'제목과 본문을 모두 적어 주세요.');
 busy=true;say('올리는 중…');var id=editing||String(Date.now()),n=new Date(),today=n.getFullYear()+'.'+('0'+(n.getMonth()+1)).slice(-2)+'.'+('0'+n.getDate()).slice(-2);
 sendPics(html).then(function(done){html=done;return write(function(list){var old=list.filter(function(p){return p.id===id;})[0],p={id:id,cat:$('cat').value,title:title,date:old?old.date:today,html:html};
-return old?list.map(function(x){return x.id===id?p:x;}):[p].concat(list);},'글: '+(title||$('cat').value));}).then(function(l){editing=id;$('save').textContent='수정하기';draft();show(l);say('올렸어요. 블로그에는 1~2분 뒤에 보여요.');}).catch(function(e){say(e.message);}).then(function(){busy=false;});};
+return old?list.map(function(x){return x.id===id?p:x;}):[p].concat(list);},'글: '+(title||$('cat').value));}).then(function(l){var cat=$('cat').value;fill(null);$('cat').value=cat;titleBox();set('am-draft','');show(l);say('올렸어요. 블로그에는 1~2분 뒤에 보여요.');}).catch(function(e){say(e.message);}).then(function(){busy=false;});};
 function show(list){var ul=$('list');ul.textContent='';list.forEach(function(p){var li=document.createElement('li'),s=document.createElement('span'),e=document.createElement('button'),x=document.createElement('button');
 s.textContent='['+p.cat.toUpperCase()+'] '+(p.title||new DOMParser().parseFromString(p.html,'text/html').body.textContent.slice(0,30));e.type=x.type='button';e.textContent='고치기';x.textContent='지우기';
 e.onclick=function(){fill(p);draft();dlg.scrollTop=0;say('고친 뒤 수정하기를 눌러 주세요.');};
@@ -82,6 +82,9 @@ x.onclick=function(){if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='
 write(function(l){return l.filter(function(q){return q.id!==p.id;});},'글 삭제: '+(p.title||p.cat)).then(function(l){show(l);if(editing===p.id){editing=null;$('save').textContent='올리기';draft();}say('지웠어요.');}).catch(function(err){say(err.message);}).then(function(){busy=false;});};
 li.append(s,e,x);ul.appendChild(li);});}
 $('load').onclick=function(){if(need())return;say('불러오는 중…');read().then(function(f){show(f.list);say(f.list.length?'':'아직 올린 글이 없어요.');}).catch(function(e){say(e.message);});};
+/* 글 수정: 옆 창에서 바로 불러오기 */
+window.editPost=function(id){dlg.showModal();if(busy||need())return;busy=true;say('불러오는 중…');
+read().then(function(f){var p=f.list.filter(function(x){return x.id===id;})[0];if(!p)return say('글을 찾을 수 없어요.');fill(p);draft();say('고친 뒤 수정하기를 눌러 주세요.');}).catch(function(e){say(e.message);}).then(function(){busy=false;});};
 /* 팝업 열기/닫기 */
 document.querySelector('.write').onclick=function(){var h=location.hash.slice(1);if(!editing&&!$('title').value&&!$('body').textContent)$('cat').value=/^(log|asset|trivia|qna)$/.test(h)?h:'log';titleBox();dlg.showModal();};
 $('close').onclick=function(){dlg.close();};
