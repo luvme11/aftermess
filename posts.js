@@ -1,6 +1,6 @@
 /* posts.json에 있는 글을 LOG, TRIVIA, Q&A에 보여줘요. 진짜 글이 있는 곳은 예시 글을 숨겨요 */
 (function(){
-var NAME={log:'LOG',trivia:'TRIVIA',qna:'Q&A'},posts=[];
+var NAME={log:'LOG',asset:'ASSETS',trivia:'TRIVIA',qna:'Q&A'},posts=[],prof={};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function body(p){var d=el('div','content');d.innerHTML=cleanHTML(p.html);return d;}
 var read=el('div');read.dataset.v='read';read.style.display='none';document.querySelector('main').appendChild(read);
@@ -14,12 +14,19 @@ if(log.length){var ul=document.querySelector('[data-v="list"] .records'),box=doc
 ul.textContent='';box.textContent='';document.querySelectorAll('[data-v="list"] .paging').forEach(function(e){e.remove();});
 log.forEach(function(p){var li=el('li'),a=el('a');a.href='#p-'+p.id;a.append(el('time','',p.date),el('span','',p.title));li.appendChild(a);ul.appendChild(li);
 var c=el('article','card'),l=el('a'),d=el('div');l.href='#p-'+p.id;d.append(el('small','','LOG · '+p.date),el('h3','',p.title),el('p','',body(p).textContent.slice(0,120)));l.appendChild(d);c.appendChild(l);box.appendChild(c);});}
+var as=posts.filter(function(p){return p.cat==='asset';}),ab=document.querySelectorAll('[data-v="asset"]')[1];
+as.forEach(function(p){var c=el('article','card asset'),l=el('a'),d=el('div');l.href='#p-'+p.id;d.appendChild(el('h3','',p.title));l.appendChild(d);c.appendChild(l);ab.appendChild(c);});
+var total=0;['log','asset','trivia','qna'].forEach(function(k){var n=posts.filter(function(p){return p.cat===k;}).length;total+=n;
+document.querySelectorAll('.side nav a[href="#'+k+'"] .c_cnt').forEach(function(e){e.textContent='('+n+')';});});
+document.querySelectorAll('.side nav a[href="#list"] .c_cnt').forEach(function(e){e.textContent='('+total+')';});
 ['trivia','qna'].forEach(function(cat){var list=posts.filter(function(p){return p.cat===cat;});if(!list.length)return;
 var w=document.querySelectorAll('[data-v="'+cat+'"]'),box=w[w.length-1];box.textContent='';
-list.forEach(function(p){var c=el('article','card full gp'),a=el('a','',p.date);a.href='#p-'+p.id;a.style.cssText='display:inline;padding:0;font-size:11px;color:var(--dim)';c.append(el('h3','',p.title),a,body(p));box.appendChild(c);});});}
-function count(){var h=location.hash.slice(1),cat=h==='log'?'log':(h==='trivia'||h==='qna')?h:null;if(!cat)return;
+list.forEach(function(p){var c=el('article','card full'),f=el('div','feed-body'),who=el('div','feed-who'),d=el('div'),a=el('a','',p.date),s=prof[cat]||{},pic=el(s.img?'img':'i','avatar'),t=body(p);
+if(s.img){pic.src=s.img;pic.alt='';}a.href='#p-'+p.id;d.append(el('b','',s.name||NAME[cat]),a);who.append(pic,d);t.prepend(el('h3','',p.title));f.append(who,t);c.appendChild(f);box.appendChild(c);});});}
+function count(){var h=location.hash.slice(1),cat=/^(log|asset|trivia|qna)$/.test(h)?h:null;if(!cat)return;
 var n=posts.filter(function(p){return p.cat===cat;}).length;if(!n)return;
 document.querySelectorAll('[data-v="'+(cat==='log'?'list':cat)+'"] .list-head em').forEach(function(e){e.textContent=n+' RECORDS';});}
 addEventListener('hashchange',function(){setTimeout(function(){route();count();});});
-fetch('posts.json?t='+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(x){posts=x;render();route();count();}).catch(function(){});
+function load(f,d){return fetch(f+'?t='+Date.now()).then(function(r){return r.ok?r.json():d;}).catch(function(){return d;});}
+Promise.all([load('posts.json',[]),load('profile.json',{})]).then(function(x){posts=x[0];prof=x[1];render();route();count();});
 })();
