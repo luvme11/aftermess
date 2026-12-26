@@ -4,7 +4,11 @@
   "cat": "asset",
   "title": "에셋 예시",
   "date": "2026.12.27",
-  "html": "<p><img src=\"img_post/1798300091425-0.webp\" alt=\"\"></p><p><img src=\"img_post/1798300093427-1.webp\" alt=\"\"></p><p><br></p>"
+  "html": "<p><img src=\"img_post/1798300091425-0.webp\" alt=\"\"></p><p><img src=\"img_post/1798300093427-1.webp\" alt=\"\"></p><p><br></p>",
+  "tags": [
+   "애프터메스",
+   "테스트"
+  ]
  },
  {
   "id": "1798299819615",
