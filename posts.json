@@ -1,5 +1,16 @@
 [
  {
+  "id": "1798300689315",
+  "cat": "log",
+  "title": "비밀 글 테스트",
+  "date": "2026.12.27",
+  "lock": {
+   "s": "MYmb9KSlzkgfOBAI2/wwwg==",
+   "i": "hT8xAi0k4mdq39Z2",
+   "d": "312mTuOjpREDR4SYBP9EnUo7SEY56vApumZs4NyZfZnuFfxr"
+  }
+ },
+ {
   "id": "1798300091422",
   "cat": "asset",
   "title": "에셋 예시",
