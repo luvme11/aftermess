@@ -7,7 +7,7 @@ var read=el('div');read.dataset.v='read';read.style.display='none';document.quer
 function route(){var h=location.hash.slice(1),p=posts.filter(function(x){return 'p-'+x.id===h;})[0];read.textContent='';
 if(h.indexOf('p-')!==0){read.style.display='none';return;}
 document.querySelectorAll('[data-v]').forEach(function(e){e.style.display=e===read?'':'none';});
-var a=el('article','post');if(p){a.append(el('small','',NAME[p.cat]+' · '+p.date),el('h2','',p.title),body(p));}else a.append(el('h2','','글을 찾을 수 없어요'));read.appendChild(a);}
+var a=el('article','post');if(p){a.append(el('small','',NAME[p.cat]+' · '+p.date),body(p));if(p.cat==='log'||p.cat==='asset')a.insertBefore(el('h2','',p.title),a.lastChild);}else a.append(el('h2','','글을 찾을 수 없어요'));read.appendChild(a);}
 function render(){
 var log=posts.filter(function(p){return p.cat==='log';});
 if(log.length){var ul=document.querySelector('[data-v="list"] .records'),box=document.querySelectorAll('[data-v="list"]')[1];
@@ -21,8 +21,8 @@ document.querySelectorAll('.side nav a[href="#'+k+'"] .c_cnt').forEach(function(
 document.querySelectorAll('.side nav a[href="#list"] .c_cnt').forEach(function(e){e.textContent='('+total+')';});
 ['trivia','qna'].forEach(function(cat){var list=posts.filter(function(p){return p.cat===cat;});if(!list.length)return;
 var w=document.querySelectorAll('[data-v="'+cat+'"]'),box=w[w.length-1];box.textContent='';
-list.forEach(function(p){var c=el('article','card full'),f=el('div','feed-body'),who=el('div','feed-who'),d=el('div'),a=el('a','',p.date),s=prof[cat]||{},pic=el(s.img?'img':'i','avatar'),t=body(p);
-if(s.img){pic.src=s.img;pic.alt='';}a.href='#p-'+p.id;d.append(el('b','',s.name||NAME[cat]),a);who.append(pic,d);t.prepend(el('h3','',p.title));f.append(who,t);c.appendChild(f);box.appendChild(c);});});}
+list.forEach(function(p){var c=el('article','card full'),f=el('div','feed-body'),who=el('div','feed-who'),d=el('div'),a=el('a','',p.date),s=prof.name||prof.img?prof:prof.trivia||prof.qna||{},pic=el(s.img?'img':'i','avatar'),t=body(p);
+if(s.img){pic.src=s.img;pic.alt='';}a.href='#p-'+p.id;d.append(el('b','',s.name||NAME[cat]),a);who.append(pic,d);f.append(who,t);c.appendChild(f);box.appendChild(c);});});}
 function count(){var h=location.hash.slice(1),cat=/^(log|asset|trivia|qna)$/.test(h)?h:null;if(!cat)return;
 var n=posts.filter(function(p){return p.cat===cat;}).length;if(!n)return;
 document.querySelectorAll('[data-v="'+(cat==='log'?'list':cat)+'"] .list-head em').forEach(function(e){e.textContent=n+' RECORDS';});}

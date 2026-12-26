@@ -36,3 +36,5 @@ dialog.ed::backdrop{background:rgba(0,0,0,.75)}
 dialog.ed fieldset{border:1px solid var(--line);padding:14px;margin-top:16px}
 dialog.ed fieldset img{width:64px;height:64px;border-radius:50%}
 dialog.ed [hidden]{display:none}
+/* 02 전신 그림 위치: 숫자가 클수록 오른쪽 */
+.p01.p02 .p01-fig>i{transform:translateX(6%)}
