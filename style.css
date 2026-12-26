@@ -621,6 +621,7 @@ body:not(#tt-body-index) .wrap{display:block;max-width:860px}
 /* 12번 칸 */
 .p01 .p01-crew button.c12{background-image:url(img4/ww12.webp)}
 .p01 .p01-crew button.c12[aria-pressed=true]{background-image:url(img4/ww12_on.webp)}
-.p01.p02 .p01-crew button.c12{background-image:url(img4/ww12_02.webp)}
-.p01.p02 .p01-crew button.c12[aria-pressed=true]{background-image:url(img4/ww12_02_on.webp)}
+.p01.p02 .p01-crew button.c12{background-image:url(img4/ww12_02_fit.webp)}
+.p01.p02 .p01-crew button.c12[aria-pressed=true]{background-image:url(img4/ww12_02_on_fit.webp)}
 .po .po-ban.b02{background-image:url(img4/ban02.webp)}
+.p01.p02 .p01-crew button.c12 b{color:#111}
