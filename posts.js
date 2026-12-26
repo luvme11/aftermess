@@ -34,7 +34,7 @@ var read=el('div');read.dataset.v='read';read.style.display='none';document.quer
 function route(){var h=location.hash.slice(1),p=posts.filter(function(x){return 'p-'+x.id===h;})[0];read.textContent='';
 if(h.indexOf('p-')!==0){read.style.display='none';return;}
 document.querySelectorAll('[data-v]').forEach(function(e){e.style.display=e===read?'':'none';});
-var a=el('article','post');if(p){a.append(el('small','',NAME[p.cat]+' · '+p.date),shut(p)?lockedBody(p):body(p));if(p.cat==='log'||p.cat==='asset'){var h2=el('h2','',p.title);if(mine())h2.appendChild(tools(p));a.insertBefore(h2,a.lastChild);if(p.tags)a.insertBefore(tagBox(p,'peek-type'),a.lastChild);}if(shut(p))unlock(p,route);}else a.append(el('h2','','글을 찾을 수 없어요'));read.appendChild(a);
+var a=el('article','post');if(p){a.append(el('small','',NAME[p.cat]+' · '+p.date),shut(p)?lockedBody(p):body(p));if(p.cat==='log'||p.cat==='asset'){var h2=el('h2','',p.title);if(mine())h2.appendChild(tools(p));a.insertBefore(h2,a.lastChild);if(p.tags){var tb=tagBox(p,'peek-type'),lb=el('b');lb.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="vertical-align:-2px;margin-right:7px"><path d="M2 2h5.5L14 8.5 8.500 14 2 7.500z"/><circle cx="5.300" cy="5.300" r="1"/></svg>TYPE';tb.prepend(lb);h2.style.border='0';h2.style.paddingBottom='0';a.insertBefore(tb,a.lastChild);}}if(shut(p))unlock(p,route);}else a.append(el('h2','','글을 찾을 수 없어요'));read.appendChild(a);
 document.body.classList.add('cat-list');var cur=p?p.cat:'log';document.querySelectorAll('.side nav a').forEach(function(x){if(x.getAttribute('href')==='#'+cur)x.setAttribute('aria-current','page');});}
 function render(){
 var log=posts.filter(function(p){return p.cat==='log';});
